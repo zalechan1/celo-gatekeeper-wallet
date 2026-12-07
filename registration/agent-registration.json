@@ -10,7 +10,7 @@
     },
     {
       "name": "agentWallet",
-      "endpoint": "eip155:42220:0x2B7AC7351f4735674189472dE3e4cBc632eE2053"
+      "endpoint": "eip155:42220:0x16517FA74585d5B594Cb1DE1c0F89Bbf3A55Ff40"
     }
   ],
   "x402Support": false,
