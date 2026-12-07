@@ -1,0 +1,22 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Gatekeeper Wallet",
+  "description": "A policy-gated agentic wallet on Celo mainnet. An AI agent pays only inside a human-signed session grant (per-transaction cap, daily cap, contract+method allowlist, expiry). Over-limit payments wait for human approval; a kill switch halts everything. Every transaction carries the ERC-8021 attribution tag celo_ed160ac7c3f6.",
+  "image": "https://raw.githubusercontent.com/zalechan1/celo-gatekeeper-wallet/main/gatekeeper-wallet-logo.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://zalechan1.github.io/celo-gatekeeper-wallet/"
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:42220:0x2B7AC7351f4735674189472dE3e4cBc632eE2053"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": [
+    "reputation"
+  ]
+}
