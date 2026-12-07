@@ -1,0 +1,43 @@
+
+> celo-gatekeeper-wallet@0.1.0 demo
+> node src/demo.js
+
+════════════════════════════════════════════════════════════════════════
+Gatekeeper Wallet — local demo (mock transport, no chain, no keys)
+════════════════════════════════════════════════════════════════════════
+Attribution tag (assigned at Loops registration): celo_ed160ac7c3f6
+Repo-derived code (NOT used): celo_8cd1cdd0d101
+⚠ Repo-derived code differs from the assigned code. The ASSIGNED code is used; the derived value is never sent.
+Tag suffix ready and verified in code before every send.
+
+Session grant (signed once by the human, in their wallet):
+  per-transaction cap: 5.00 USD₮ · daily cap: 8.00 USD₮
+  allowlist: USD₮ contract, transfer() only · expires 2026-12-14T01:00:00.000Z
+
+— 1) Agent pays a freelancer 3.50 USD₮ (inside every limit)
+   → SENT 0xf233004dc5512d16afca4807aa4e37062b7419d3b4dbcce7a47a0cfd4d18612e
+   → calldata carries the celo_ed160ac7c3f6 suffix: true
+
+— 2) Agent tries to pay 6.00 USD₮ (per-transaction cap is 5.00)
+   → HELD for human approval (queue bcb405f263bb): amount 6000000 exceeds the per-transaction cap 5000000 (USD₮ base units) — human approval required
+
+—    …the human reviews the queued payment and approves it
+   → SENT 0xdc45976404de9a7ebf98aedcb593c1d2c57c6a52bfcbbd0e3527e3b1f489b2e0 (via approved) · tag in calldata: true
+
+— 3) Agent tries another 1.00 USD₮ (daily cap 8.00, already spent 9.50 after approval)
+   → HELD for human approval (queue 94d36091f104): daily cap would be exceeded: already spent 9500000 + 1000000 > cap 8000000 (USD₮ base units) — human approval required
+   → left pending — the agent cannot proceed on its own
+
+— 4) Agent tries to pay in USDC (not covered by the grant)
+   → DENIED: USDC is not covered by session grant grant-demo-001
+
+— 5) The human hits the kill switch, then the agent tries 1.00 USD₮
+   → DENIED: kill switch is ON (owner pressed STOP in the dashboard) — all execution halted
+
+— 6) A second, already-expired grant tries to pay 1.00 USD₮
+   → DENIED: session grant grant-demo-expired expired at 2026-12-07T00:00:00.000Z
+
+════════════════════════════════════════════════════════════════════════
+Transactions actually sent: 2 (both carry the attribution suffix)
+Audit trail: traces/run-demo.jsonl · Approval queue: traces/demo-approvals.json
+════════════════════════════════════════════════════════════════════════
